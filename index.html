@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epoch — the preset catalog</title>
+<meta name="description" content="The reset-cycle presets Epoch ships. Community-maintained, publicly correctable.">
+<style>
+  /* Epoch's own palettes — Parchment in light, Obsidian in dark. */
+  :root {
+    --canvas: #EDE8DF; --surface: #F7F4EE; --ink: #1A1714; --muted: #65605A;
+    --ring: #3E5245; --metal: #8C7A5B; --metal-ink: #6B5C42; --rule: rgba(26,23,20,.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --canvas: #0A0A0C; --surface: #16151A; --ink: #F2EFE9; --muted: #8A8590;
+      --ring: #B32A3C; --metal: #B08D57; --metal-ink: #B08D57; --rule: rgba(242,239,233,.10);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 20px 96px;
+    background: var(--canvas); color: var(--ink);
+    font: 16px/1.55 ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header { padding: 64px 0 32px; border-bottom: 1px solid var(--rule); }
+  .eyebrow {
+    font: 600 12px/1 ui-monospace, "SF Mono", Menlo, monospace;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--metal-ink);
+  }
+  h1 { font-size: 34px; line-height: 1.15; margin: 14px 0 10px; font-weight: 700; letter-spacing: -.01em; }
+  .lede { color: var(--muted); max-width: 62ch; margin: 0; }
+  .meta {
+    margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 22px;
+    font: 13px/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--muted);
+  }
+  .meta a { color: var(--ring); }
+  section { padding-top: 40px; }
+  h2 { font-size: 20px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+  .swatch { width: 11px; height: 11px; border-radius: 50%; box-shadow: 0 0 0 1px var(--rule); flex: none; }
+  h3 {
+    font: 600 12px/1 ui-monospace, "SF Mono", Menlo, monospace;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+    margin: 26px 0 10px;
+  }
+  .preset {
+    padding: 16px 0; border-top: 1px solid var(--rule);
+    display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 16px;
+  }
+  .label { font-weight: 600; }
+  .kind {
+    grid-column: 1; font: 12px/1.4 ui-monospace, "SF Mono", Menlo, monospace; color: var(--metal-ink);
+  }
+  .note { grid-column: 1 / -1; color: var(--muted); font-size: 14.5px; margin: 4px 0 0; max-width: 70ch; }
+  .badges { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .badge {
+    font: 600 11px/1 ui-monospace, "SF Mono", Menlo, monospace;
+    letter-spacing: .08em; text-transform: uppercase;
+    padding: 5px 8px; border-radius: 4px; border: 1px solid currentColor; white-space: nowrap;
+  }
+  .verified { color: var(--ring); }
+  .reported, .stale { color: var(--metal-ink); }
+  .unknown { color: var(--muted); }
+  .checked { font: 11px/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--muted); white-space: nowrap; }
+  .checked a { color: inherit; }
+  footer { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14.5px; }
+  footer h2 { font-size: 17px; color: var(--ink); margin-top: 26px; }
+  footer code {
+    font: 13px ui-monospace, "SF Mono", Menlo, monospace;
+    background: var(--surface); padding: 1px 5px; border-radius: 3px;
+  }
+  footer li { margin-bottom: 6px; }
+  .status { padding: 40px 0; color: var(--muted); }
+  @media (max-width: 560px) {
+    .preset { grid-template-columns: 1fr; }
+    .badges { grid-column: 1; grid-row: auto; flex-direction: row; align-items: center; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Epoch</p>
+  <h1>The preset catalog</h1>
+  <p class="lede">
+    Every entry here is one thing only: a head start on setting a timer. Epoch cannot see inside
+    Claude, ChatGPT or Cursor — no app on iOS can — so nothing on this page is measured, detected
+    or predicted. It is a record of what each vendor's own documentation says about when a quota
+    comes back, so that declaring a reset costs you one tap instead of a search.
+  </p>
+  <p class="meta" id="meta"></p>
+</header>
+
+<main id="catalog"><p class="status">Loading the catalog…</p></main>
+
+<footer>
+  <h2>How to read the confidence marks</h2>
+  <ul>
+    <li><strong>Verified</strong> — an official page states the reset mechanic, and the link is on the entry.</li>
+    <li><strong>Reported</strong> — community-sourced, or the official documentation is ambiguous, partial, or could not be read.</li>
+    <li><strong>Stale</strong> — not re-checked in 90 days. The app applies this on its own from the date checked, so an entry can go stale without this file changing.</li>
+    <li><strong>Unknown</strong> — nothing credible was found. The entry still exists so the tool is one tap away; you set the window yourself.</li>
+  </ul>
+  <p>
+    Guessing would be worse than any of these. An entry that states a window nobody confirmed is
+    a wrong answer delivered confidently, and someone would build their day around it.
+  </p>
+
+  <h2>Something wrong here?</h2>
+  <p>
+    Plan structures change faster than app releases, which is exactly why this file lives outside
+    the app. Open a pull request against <code>catalog.json</code>. An entry is accepted when it
+    cites the vendor's own page, carries the date you checked it, and records only the
+    <em>reset mechanics</em> — never message counts, token limits, credit allowances or prices.
+    Those are excluded on purpose: the app cannot verify them, they go stale fastest, and
+    printing them invites trust in numbers nobody can stand behind.
+  </p>
+  <p>
+    Brand colours are missing for most vendors. Adding one is a good first contribution — it needs
+    to be a <code>#RRGGBB</code> value that stays legible as a ring colour on a dark canvas.
+  </p>
+  <p><code>schema.json</code> sits beside this page and is the contract. Epoch enforces the same
+  rules on its side and will keep the copy it already has rather than accept a file that breaks
+  them — a stale catalog is never an error state.</p>
+</footer>
+
+</div>
+<script>
+const KIND = {
+  rolling: "Rolling window",
+  fixedDaily: "Fixed daily cycle",
+  fixedWeekly: "Fixed weekly cycle",
+  monthlyBillingDate: "Monthly, on your billing date",
+  monthlyCalendar: "Monthly, on the 1st",
+  unknown: "Not documented"
+};
+
+function humanDuration(seconds) {
+  if (!seconds) return null;
+  const units = [["day", 86400], ["hour", 3600], ["minute", 60]];
+  for (const [name, size] of units) {
+    if (seconds % size === 0 && seconds >= size) {
+      const n = seconds / size;
+      return `${n} ${name}${n === 1 ? "" : "s"}`;
+    }
+  }
+  return `${seconds} seconds`;
+}
+
+const el = (tag, className, text) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+};
+
+function renderPreset(preset) {
+  const row = el("div", "preset");
+
+  row.append(el("div", "label", preset.label));
+
+  const parts = [KIND[preset.resetKind] || preset.resetKind];
+  const length = humanDuration(preset.durationSeconds);
+  if (length) parts.push(length);
+  row.append(el("div", "kind", parts.join(" · ")));
+
+  const badges = el("div", "badges");
+  badges.append(el("span", "badge " + preset.confidence, preset.confidence));
+  if (preset.lastVerified) {
+    const checked = el("div", "checked");
+    if (preset.sourceUrl) {
+      const link = el("a", null, "checked " + preset.lastVerified);
+      link.href = preset.sourceUrl;
+      link.rel = "noopener nofollow";
+      checked.append(link);
+    } else {
+      checked.textContent = "checked " + preset.lastVerified;
+    }
+    badges.append(checked);
+  }
+  row.append(badges);
+
+  if (preset.note) row.append(el("p", "note", preset.note));
+  return row;
+}
+
+function render(catalog) {
+  const meta = document.getElementById("meta");
+  meta.append(el("span", null, "version " + catalog.version));
+  const counts = catalog.vendors.flatMap(v => v.products.flatMap(p => p.presets));
+  meta.append(el("span", null, counts.length + " presets across " +
+    catalog.vendors.reduce((n, v) => n + v.products.length, 0) + " tools"));
+  const raw = el("a", null, "catalog.json");
+  raw.href = "./catalog.json";
+  meta.append(raw);
+  const schema = el("a", null, "schema.json");
+  schema.href = "./schema.json";
+  meta.append(schema);
+  if (catalog.sourceNote) meta.append(el("span", null, catalog.sourceNote));
+
+  const main = document.getElementById("catalog");
+  main.textContent = "";
+  for (const vendor of catalog.vendors) {
+    const section = el("section");
+    const heading = el("h2");
+    if (vendor.brandColor) {
+      const swatch = el("span", "swatch");
+      swatch.style.background = vendor.brandColor;
+      heading.append(swatch);
+    }
+    heading.append(document.createTextNode(vendor.name));
+    section.append(heading);
+
+    for (const product of vendor.products) {
+      section.append(el("h3", null, product.name));
+      for (const preset of product.presets) section.append(renderPreset(preset));
+    }
+    main.append(section);
+  }
+}
+
+// Fetched rather than baked in, so this page can never drift from the file the app downloads.
+fetch("./catalog.json", { cache: "no-cache" })
+  .then(response => response.ok ? response.json() : Promise.reject(response.status))
+  .then(render)
+  .catch(() => {
+    document.getElementById("catalog").innerHTML =
+      '<p class="status">Could not load <a href="./catalog.json">catalog.json</a>. ' +
+      'It is a plain file — read it directly.</p>';
+  });
+</script>
+</body>
+</html>

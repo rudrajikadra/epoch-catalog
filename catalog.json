@@ -1,0 +1,726 @@
+{
+  "version": "2026-08-13",
+  "updatedAt": "2026-08-13T00:00:00Z",
+  "sourceNote": "Community-maintained. Reset behaviour changes without notice — verify against your own plan.",
+  "vendors": [
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "brandColor": "#D97757",
+      "products": [
+        {
+          "id": "claude-web",
+          "name": "Claude",
+          "presets": [
+            {
+              "id": "claude-session-5h",
+              "label": "Session window",
+              "resetKind": "rolling",
+              "durationSeconds": 18000,
+              "dialScale": "twelveHour",
+              "defaultOnComplete": "ready",
+              "defaultWarningSeconds": 900,
+              "note": "The session limit resets every five hours.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan"
+            },
+            {
+              "id": "claude-weekly",
+              "label": "Weekly cap",
+              "resetKind": "fixedWeekly",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 3600,
+              "note": "Weekly limits reset at a fixed day and time assigned to your account, and stay on that day whenever you start using Claude.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan"
+            }
+          ]
+        },
+        {
+          "id": "claude-code",
+          "name": "Claude Code",
+          "presets": [
+            {
+              "id": "claude-code-session-5h",
+              "label": "Session window",
+              "resetKind": "rolling",
+              "durationSeconds": 18000,
+              "dialScale": "twelveHour",
+              "defaultOnComplete": "ready",
+              "defaultWarningSeconds": 900,
+              "note": "Claude Code draws on the same plan session limit, described in the docs as a rolling window.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code"
+            },
+            {
+              "id": "claude-code-weekly",
+              "label": "Weekly cap",
+              "resetKind": "fixedWeekly",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 3600,
+              "note": "The same weekly limit as the Claude apps, on the day and time assigned to your account.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code"
+            }
+          ]
+        },
+        {
+          "id": "anthropic-api",
+          "name": "Claude API",
+          "presets": [
+            {
+              "id": "anthropic-api-spend-cap",
+              "label": "Monthly spend cap",
+              "resetKind": "monthlyCalendar",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 86400,
+              "note": "The tier spend cap is per calendar month and usage pauses until the next one. Rate limits themselves use a token bucket that replenishes continuously, so there is no moment to wait for.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://platform.claude.com/docs/en/api/rate-limits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "products": [
+        {
+          "id": "chatgpt",
+          "name": "ChatGPT",
+          "presets": [
+            {
+              "id": "chatgpt-weekly",
+              "label": "Weekly allowance",
+              "resetKind": "rolling",
+              "durationSeconds": 604800,
+              "dialScale": "calendar",
+              "defaultOnComplete": "ready",
+              "defaultWarningSeconds": 3600,
+              "note": "Weekly allowances are described as resetting seven days after your first message, so the cycle is anchored to your own use rather than to a fixed day.",
+              "confidence": "reported",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://help.openai.com/en/articles/20001354-gpt-56-in-chatgpt"
+            }
+          ]
+        },
+        {
+          "id": "codex",
+          "name": "Codex",
+          "presets": [
+            {
+              "id": "codex-session-5h",
+              "label": "Session window",
+              "resetKind": "rolling",
+              "durationSeconds": 18000,
+              "dialScale": "twelveHour",
+              "defaultOnComplete": "ready",
+              "defaultWarningSeconds": 900,
+              "note": "Codex is described as having both a five-hour and a weekly window.",
+              "confidence": "reported",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+            },
+            {
+              "id": "codex-weekly",
+              "label": "Weekly window",
+              "resetKind": "rolling",
+              "durationSeconds": 604800,
+              "dialScale": "calendar",
+              "defaultOnComplete": "ready",
+              "defaultWarningSeconds": 3600,
+              "note": "The weekly reset date moves with your use rather than sitting on a fixed day.",
+              "confidence": "reported",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+            }
+          ]
+        },
+        {
+          "id": "openai-api",
+          "name": "OpenAI API",
+          "presets": [
+            {
+              "id": "openai-api-unknown",
+              "label": "Rate limit",
+              "resetKind": "unknown",
+              "dialScale": "twelveHour",
+              "note": "API rate limits are measured per minute and replenish continuously, so there is usually nothing to wait out. Set your own window if you want one.",
+              "confidence": "unknown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "products": [
+        {
+          "id": "gemini-app",
+          "name": "Gemini",
+          "presets": [
+            {
+              "id": "gemini-session-5h",
+              "label": "Session window",
+              "resetKind": "rolling",
+              "durationSeconds": 18000,
+              "dialScale": "twelveHour",
+              "defaultOnComplete": "ready",
+              "defaultWarningSeconds": 900,
+              "note": "Your limit refreshes every five hours until you reach the weekly limit.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://support.google.com/gemini/answer/16275805"
+            },
+            {
+              "id": "gemini-weekly",
+              "label": "Weekly cap",
+              "resetKind": "fixedWeekly",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 3600,
+              "note": "A weekly limit sits above the five-hour one. Its reset day is not documented — set it to the one you observe.",
+              "confidence": "reported",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://support.google.com/gemini/answer/16275805"
+            }
+          ]
+        },
+        {
+          "id": "google-ai-studio",
+          "name": "AI Studio",
+          "presets": [
+            {
+              "id": "ai-studio-daily",
+              "label": "Daily request quota",
+              "resetKind": "fixedDaily",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 1800,
+              "note": "Requests-per-day quotas reset at midnight Pacific time.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://ai.google.dev/gemini-api/docs/rate-limits"
+            }
+          ]
+        },
+        {
+          "id": "jules",
+          "name": "Jules",
+          "presets": [
+            {
+              "id": "jules-daily-24h",
+              "label": "Daily task limit",
+              "resetKind": "rolling",
+              "durationSeconds": 86400,
+              "dialScale": "twentyFourHour",
+              "defaultOnComplete": "ready",
+              "defaultWarningSeconds": 1800,
+              "note": "The daily task limit is a rolling 24-hour window, not a calendar day.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://jules.google/docs/usage-limits/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "products": [
+        {
+          "id": "cursor",
+          "name": "Cursor",
+          "presets": [
+            {
+              "id": "cursor-monthly",
+              "label": "Monthly usage",
+              "resetKind": "monthlyBillingDate",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 86400,
+              "note": "Usage resets monthly with your billing cycle, which starts on the date you subscribed. The reset date is shown on the Spending tab.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://cursor.com/help/models-and-usage/usage-limits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "products": [
+        {
+          "id": "github-copilot",
+          "name": "GitHub Copilot",
+          "presets": [
+            {
+              "id": "copilot-monthly",
+              "label": "Monthly allowance",
+              "resetKind": "monthlyCalendar",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 86400,
+              "note": "Allowances reset on the 1st of each month at 00:00 UTC, not on your billing date.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://docs.github.com/en/billing/concepts/product-billing/github-copilot-premium-requests"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cognition",
+      "name": "Cognition",
+      "products": [
+        {
+          "id": "windsurf",
+          "name": "Windsurf",
+          "presets": [
+            {
+              "id": "windsurf-monthly",
+              "label": "Monthly credits",
+              "resetKind": "monthlyBillingDate",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 86400,
+              "note": "Prompt credits reset at the start of each billing cycle and do not roll over. Add-on credits do not expire.",
+              "confidence": "reported",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://docs.windsurf.com/windsurf/cascade/usage"
+            }
+          ]
+        },
+        {
+          "id": "devin",
+          "name": "Devin",
+          "presets": [
+            {
+              "id": "devin-monthly",
+              "label": "Monthly ACUs",
+              "resetKind": "monthlyBillingDate",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 86400,
+              "note": "Subscription ACUs reset at the end of the billing cycle. Purchased credits do not expire.",
+              "confidence": "reported",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://docs.devin.ai/admin/billing/usage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "products": [
+        {
+          "id": "perplexity",
+          "name": "Perplexity",
+          "presets": [
+            {
+              "id": "perplexity-unknown",
+              "label": "Search limit",
+              "resetKind": "unknown",
+              "dialScale": "calendar",
+              "note": "Perplexity's limits have changed more than once and no official page we could read states the current reset cycle. Set the window you actually observe.",
+              "confidence": "unknown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "products": [
+        {
+          "id": "v0",
+          "name": "v0",
+          "presets": [
+            {
+              "id": "v0-monthly",
+              "label": "Monthly credits",
+              "resetKind": "monthlyBillingDate",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 86400,
+              "note": "Included credits refresh with the billing cycle. Unused monthly credits roll over and expire after 65 days, so running out is not always cycle-aligned.",
+              "confidence": "reported",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://v0.app/docs/pricing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lovable",
+      "name": "Lovable",
+      "products": [
+        {
+          "id": "lovable",
+          "name": "Lovable",
+          "presets": [
+            {
+              "id": "lovable-monthly",
+              "label": "Monthly credits",
+              "resetKind": "monthlyBillingDate",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 86400,
+              "note": "Plan credits reset on your subscription renewal date. Workspace member limits are documented as resetting on the 1st instead — check which one you are hitting.",
+              "confidence": "reported",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://docs.lovable.dev/introduction/plans-and-credits"
+            },
+            {
+              "id": "lovable-daily",
+              "label": "Daily credits",
+              "resetKind": "fixedDaily",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 1800,
+              "note": "Daily credits refresh at midnight in your own timezone and do not roll over.",
+              "confidence": "reported",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://docs.lovable.dev/introduction/plans-and-credits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "replit",
+      "name": "Replit",
+      "products": [
+        {
+          "id": "replit-agent",
+          "name": "Replit Agent",
+          "presets": [
+            {
+              "id": "replit-monthly",
+              "label": "Monthly credits",
+              "resetKind": "monthlyBillingDate",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 86400,
+              "note": "Subscription credits reset each month with your plan.",
+              "confidence": "reported",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://docs.replit.com/billing/ai-billing"
+            },
+            {
+              "id": "replit-daily",
+              "label": "Daily credits",
+              "resetKind": "fixedDaily",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 1800,
+              "note": "Starter plan credits reset daily, up to a monthly cap.",
+              "confidence": "reported",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://docs.replit.com/billing/ai-billing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stackblitz",
+      "name": "StackBlitz",
+      "products": [
+        {
+          "id": "bolt",
+          "name": "Bolt",
+          "presets": [
+            {
+              "id": "bolt-monthly-billing",
+              "label": "Monthly tokens (paid)",
+              "resetKind": "monthlyBillingDate",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 86400,
+              "note": "On a paid plan, tokens reset on your renewal date.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://support.bolt.new/account-and-subscription/tokens"
+            },
+            {
+              "id": "bolt-monthly-free",
+              "label": "Monthly tokens (free)",
+              "resetKind": "monthlyCalendar",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 86400,
+              "note": "On the free plan, tokens reset on the 1st of each calendar month and do not roll over.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://support.bolt.new/account-and-subscription/tokens"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xai",
+      "name": "xAI",
+      "products": [
+        {
+          "id": "grok",
+          "name": "Grok",
+          "presets": [
+            {
+              "id": "grok-weekly",
+              "label": "Weekly pool",
+              "resetKind": "fixedWeekly",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 3600,
+              "note": "Paid Grok use draws on one shared weekly pool. The reset anchor is not documented — set it to the day you observe.",
+              "confidence": "reported",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://docs.x.ai/grok/faq"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral AI",
+      "products": [
+        {
+          "id": "mistral",
+          "name": "Mistral",
+          "presets": [
+            {
+              "id": "mistral-unknown",
+              "label": "Usage limit",
+              "resetKind": "unknown",
+              "dialScale": "calendar",
+              "note": "No published reset cycle for consumer usage limits that we could verify. Set the window you observe.",
+              "confidence": "unknown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "products": [
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "presets": [
+            {
+              "id": "deepseek-unknown",
+              "label": "Usage limit",
+              "resetKind": "unknown",
+              "dialScale": "calendar",
+              "note": "The published limits are concurrency-based, with no quota window that resets — there may be nothing to wait for.",
+              "confidence": "unknown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "midjourney",
+      "name": "Midjourney",
+      "products": [
+        {
+          "id": "midjourney",
+          "name": "Midjourney",
+          "presets": [
+            {
+              "id": "midjourney-monthly",
+              "label": "Fast time",
+              "resetKind": "monthlyBillingDate",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 86400,
+              "note": "Fast time resets when your subscription renews — the same day and time each month as when you first subscribed. Unused time does not carry over.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://docs.midjourney.com/hc/en-us/articles/27870521824653-Subscription-Fast-Time-Expiration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "runway",
+      "name": "Runway",
+      "products": [
+        {
+          "id": "runway",
+          "name": "Runway",
+          "presets": [
+            {
+              "id": "runway-monthly",
+              "label": "Monthly credits",
+              "resetKind": "monthlyBillingDate",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 86400,
+              "note": "Plan credits reset within 24 hours of your billing day and do not roll over on most plans.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://help.runwayml.com/hc/en-us/articles/23987639973267-Will-unused-credits-carry-over-after-my-billing-day"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "products": [
+        {
+          "id": "elevenlabs",
+          "name": "ElevenLabs",
+          "presets": [
+            {
+              "id": "elevenlabs-monthly",
+              "label": "Monthly credits",
+              "resetKind": "monthlyBillingDate",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 86400,
+              "note": "Credits reset when your subscription payment goes through, on the same day each month at around the time you signed up.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://help.elevenlabs.io/hc/en-us/articles/42043148992529-When-do-my-credits-reset"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suno",
+      "name": "Suno",
+      "products": [
+        {
+          "id": "suno",
+          "name": "Suno",
+          "presets": [
+            {
+              "id": "suno-monthly",
+              "label": "Monthly credits",
+              "resetKind": "monthlyBillingDate",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 86400,
+              "note": "Paid credits replenish at the same time of day as your original purchase, each month.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://help.suno.com/en/articles/2418177"
+            },
+            {
+              "id": "suno-daily",
+              "label": "Daily credits",
+              "resetKind": "fixedDaily",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 1800,
+              "note": "Free-plan credits replenish daily on UTC, so the distribution time is the same for everyone.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://help.suno.com/en/articles/2418177"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "products": [
+        {
+          "id": "notion-ai",
+          "name": "Notion AI",
+          "presets": [
+            {
+              "id": "notion-ai-6h",
+              "label": "Rolling window",
+              "resetKind": "rolling",
+              "durationSeconds": 21600,
+              "dialScale": "twelveHour",
+              "defaultOnComplete": "ready",
+              "defaultWarningSeconds": 900,
+              "note": "Usage resets across a six-hour window without you doing anything.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://www.notion.com/help/manage-your-usage-allowance-for-notion-ai"
+            },
+            {
+              "id": "notion-ai-monthly",
+              "label": "Monthly allowance",
+              "resetKind": "monthlyBillingDate",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 86400,
+              "note": "The monthly allowance is measured over your billing cycle and resets all at once at its start.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://www.notion.com/help/manage-your-usage-allowance-for-notion-ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manus",
+      "name": "Manus",
+      "products": [
+        {
+          "id": "manus",
+          "name": "Manus",
+          "presets": [
+            {
+              "id": "manus-daily",
+              "label": "Daily refresh credits",
+              "resetKind": "fixedDaily",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 1800,
+              "note": "Daily refresh credits are valid for that day only and reset the next day. They never accumulate.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://help.manus.im/en/articles/11711121-will-my-daily-refresh-credits-accumulate-or-reset"
+            },
+            {
+              "id": "manus-monthly",
+              "label": "Monthly credits",
+              "resetKind": "monthlyBillingDate",
+              "dialScale": "calendar",
+              "defaultOnComplete": "autoRestart",
+              "defaultWarningSeconds": 86400,
+              "note": "Monthly credits refresh on the same calendar date each month, based on your subscription start date.",
+              "confidence": "verified",
+              "lastVerified": "2026-08-13",
+              "sourceUrl": "https://help.manus.im/en/articles/11711097-what-are-the-rules-for-credits-consumption-and-how-can-i-obtain-them"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

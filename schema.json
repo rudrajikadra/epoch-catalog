@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/epoch-app/epoch-catalog/schema.json",
+  "title": "Epoch preset catalog",
+  "description": "Presets that prefill a timer. Nothing else. This file never drives quota maths, never predicts usage, and never reports it. Message counts, token limits, credit allowances and prices are excluded on purpose: the app cannot verify any of them, they go stale fastest, and printing them invites users to trust numbers nobody can stand behind.",
+  "type": "object",
+  "required": ["version", "updatedAt", "sourceNote", "vendors"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Bump on every published change. A date is conventional.",
+      "minLength": 1
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 instant. The app only replaces its copy when this is strictly newer than the one it holds, so it must move whenever the file does."
+    },
+    "sourceNote": {
+      "type": "string",
+      "description": "Shown in the app under the catalog's own timestamp.",
+      "minLength": 1
+    },
+    "vendors": { "type": "array", "items": { "$ref": "#/$defs/vendor" } }
+  },
+  "$defs": {
+    "vendor": {
+      "type": "object",
+      "required": ["id", "name", "products"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "name": { "type": "string", "minLength": 1 },
+        "brandColor": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Optional. Replaces the theme's ring colour when the user turns the brand-accent toggle on, so it must clear 3:1 against every theme canvas. A colour that does not is ignored at render time in favour of the theme accent."
+        },
+        "products": { "type": "array", "items": { "$ref": "#/$defs/product" } }
+      }
+    },
+    "product": {
+      "type": "object",
+      "required": ["id", "name", "presets"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Stored on a timer as toolId. Changing one orphans every timer that referred to it — add a new product rather than renaming."
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "presets": { "type": "array", "items": { "$ref": "#/$defs/preset" } }
+      }
+    },
+    "preset": {
+      "type": "object",
+      "required": ["id", "label", "resetKind", "confidence"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "label": { "type": "string", "minLength": 1 },
+        "resetKind": {
+          "enum": ["rolling", "fixedDaily", "fixedWeekly", "monthlyBillingDate", "monthlyCalendar", "unknown"],
+          "description": "rolling: a window of a stated length that starts when you begin using the tool. fixedDaily/fixedWeekly: a cycle that lands on the same clock time or weekday. monthlyBillingDate: your subscription anniversary. monthlyCalendar: the 1st. unknown: emit this rather than guessing."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "description": "Required for rolling, and only meaningful there. A fixed cycle has a rule, not a length the catalog can know — its anchor belongs to the user's account."
+        },
+        "dialScale": { "enum": ["twelveHour", "twentyFourHour", "calendar"] },
+        "defaultOnComplete": { "enum": ["ready", "autoRestart", "archive"] },
+        "defaultWarningSeconds": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "description": "Must be shorter than durationSeconds where one is given. Omit to let the app scale a default to the timer's own length."
+        },
+        "note": {
+          "type": "string",
+          "description": "One or two sentences on the mechanic, in the app's voice: plain, unhurried, no exclamation marks. Never a message count, token limit, credit allowance or price."
+        },
+        "confidence": {
+          "enum": ["verified", "reported", "stale", "unknown"],
+          "description": "verified: an official page states the mechanic. reported: community-sourced, or official docs are ambiguous or unreadable. stale: not re-checked in 90 days — the app also applies this on its own, from lastVerified. unknown: nothing credible found."
+        },
+        "lastVerified": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The calendar day a human last checked this against its source. Required for anything not marked unknown."
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "The page the claim was read from. Required for anything not marked unknown — an uncited claim about someone else's product cannot be checked, and being checkable is the entire reason this file is public."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "resetKind": { "const": "rolling" } }, "required": ["resetKind"] },
+          "then": { "required": ["durationSeconds"] }
+        },
+        {
+          "if": {
+            "properties": { "confidence": { "enum": ["verified", "reported", "stale"] } },
+            "required": ["confidence"]
+          },
+          "then": { "required": ["lastVerified", "sourceUrl"] }
+        }
+      ]
+    },
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Lowercase kebab-case, and stable forever. These ids are persisted on devices."
+    }
+  }
+}
